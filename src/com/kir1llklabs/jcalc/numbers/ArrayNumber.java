@@ -249,7 +249,12 @@ public class ArrayNumber extends AbstractNumber implements NumbersGroup {
 
     @Override
     public String formatString(StringFormatParameters parameters) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'formatString'");
+        StringBuilder builder = new StringBuilder();
+        builder.append(this.childs.get(0).formatString(parameters));
+        for (int idx=1;idx<this.childs.size();idx++){
+            builder.append(",");
+            builder.append(this.childs.get(idx));
+        }
+        return builder.toString();
     }
 }

@@ -26,7 +26,6 @@ public class CalcTree implements TreeInterface {
     private InputBuffer inputBuffer;
 
     private static String[] chrs_prev = {"*", "/", "+", "%", "^"};
-    private static final String[] chrs_group0 = {">", "<", "!", "="};
     private static final String[] chrs_group2 = {"*", "/"};
     private static final String[] chrs_group3 = {"%"};
     private static final String[] chrs_group4 = {"^"};
@@ -92,12 +91,6 @@ public class CalcTree implements TreeInterface {
                 ArrayNode node = new ArrayNode(nodes);
                 return node;
             }
-        }
-
-        ArrayList<String> operators = BasicParser.exclude_separate(inputBufferSlice, chrs_group0);
-        if (operators.size() > 0) {
-            ArrayList<TreeNode> tree_nodes = BasicParser.separate(inputBufferSlice, chrs_group0, true,parameters);
-            return new OperationNode(operators, tree_nodes);
         }
         ArrayList<String> operators2 = GroupOneParser.separate_operators(inputBufferSlice);
         if (operators2.size() > 0) {
